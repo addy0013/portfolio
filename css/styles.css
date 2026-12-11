@@ -1,0 +1,353 @@
+/* selected font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:wght@100..900&display=swap');
+
+
+* {
+  box-sizing: border-box;
+}
+
+/* creating color palette & typography */
+:root {
+  /* A10: reducing to 5 colors */
+  --primary: oklch(35.866% 0.06107 238.218);
+  --secondary: oklch(73.664% 0.10915 195.089);
+  --accent-plum: oklch(54.234% 0.08222 332.84);
+  --neutral-dark: oklch(26.862% 0.00003 271.152);
+  --neutral-light: oklch(98.013% 0.00354 220.952);
+
+  --headingfont: "Raleway", Arial, Helvetica, sans-serif;
+  --bodyfont: "Inter", Arial, Helvetica, sans-serif;
+
+  /* A10: Three font sizes */
+  --display-size: 2.5rem;
+  --heading-size: 1.5rem;
+  --body-size: 1rem;
+
+  /* A10: Five spacing values */
+  /* Five spacing values */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+
+
+
+  /* --accent-gold: oklch(80.592% 0.12197 82.772); */
+  /* --background-pink: oklch(84% 0.073 338);
+    --background-aqua: oklch(84.1% 0.04557 205.198); */
+}
+
+
+/* fonts */
+h1 {
+  font-size: var(--display-size);
+}
+
+h2 {
+  font-size: var(--heading-size);
+}
+
+h3 {
+  font-size: var(--body-size);
+}
+
+/*checked with WebAIM: 14.3:1*/
+body {
+  background-color: var(--neutral-light);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  font-family: var(--bodyfont);
+  color: var(--neutral-dark);
+  /* using grid */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  margin: 0;
+
+}
+
+/*checked with WebAIM against background: 10.22:1*/
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-family: var(--headingfont);
+  color: var(--primary);
+}
+
+/* Using consistent spacing for headings and paragraphs */
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 var(--space-sm);
+}
+
+a {
+  color: var(--primary);
+  transition: color 200ms ease-out;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent-plum);
+}
+
+/*checked with WebAIM against background: 4.94:1*/
+/*a:hover {
+    color: var(--accent-plum);
+}*/
+
+:focus-visible {
+  outline: 3px solid var(--accent-plum);
+  outline-offset: 4px;
+}
+
+/* styling the header & navigation */
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+
+  p {
+    font-family: var(--headingfont);
+    font-size: var(--body-size);
+    color: var(--primary);
+    font-weight: 700;
+    margin: 0;
+
+  }
+}
+
+/* styling nav with flexbox so links are arranged in one direction and wrap when needed */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-direction: row;
+  margin: var(--space-md);
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    padding: var(--space-xs);
+
+  }
+
+  a:hover,
+  a:focus-visible {
+    text-decoration: underline;
+    color: var(--accent-plum);
+  }
+
+
+}
+
+main {
+  width: 100%;
+  /* max-width: 75rem; */
+  margin-inline: auto;
+  padding: var(--space-lg);
+}
+
+/* A10: fixing proximity in sections */
+main>section+section {
+  margin-top: var(--space-xl);
+}
+
+/* styling projects with Grid so cards align in rows and columns.
+   Auto-fit adjusts the column count to the space available.*/
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-md);
+  /* padding: var(--space-md); */
+
+  img {
+    border-radius: 0.5rem;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    height: auto;
+  }
+
+  h3 {
+    margin-top: var(--space-sm);
+  }
+}
+
+.projects article {
+  gap: var(--space-md);
+  padding: var(--space-sm);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+  transition: transform 200ms ease-out,
+              box-shadow 200ms ease-out;
+}
+
+.projects article:hover,
+.projects article:has(a:focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 16%);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A10: fixing alignment in the form */
+form * {
+  font: inherit;
+
+}
+
+
+form>div>label {
+  display: block;
+  font-weight: 600;
+  margin-top: var(--space-sm);
+
+}
+
+/* Based on peer feedback: give form fields consistent widths */
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+  width: 100%;
+  padding: var(--space-sm);
+  border: 1px solid var(--primary);
+  border-radius: 0.5rem;
+  background-color: var(--neutral-light);
+  color: var(--neutral-dark);
+  transition: border-color 200ms ease-out;
+}
+
+form input:hover,
+form input:focus-visible,
+form select:hover,
+form select:focus-visible,
+form textarea:hover,
+form textarea:focus-visible {
+  border-color: var(--accent-plum);
+}
+
+/* Based on peer feedback: Separate the form from the following contact information */
+form {
+  max-width: 50rem;
+  margin-bottom: var(--space-xl);
+}
+
+form button {
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--primary);
+  color: var(--neutral-light);
+  font-weight: 600;
+  margin: var(--space-sm) 0 0 0;
+  display: block;
+  margin-left: auto;
+  width: 100%;
+  max-width: 20rem;
+  cursor: pointer;
+  transition: background-color 200ms ease-out,
+              transform 200ms ease-out;
+}
+
+form button:hover,
+form button:focus-visible {
+  background-color: var(--accent-plum);
+  transform: translateY(-2px);
+}
+
+
+/* hiding skip link */
+/* changing px to rem */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 100;
+  background-color: var(--neutral-light);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keeping the video responsive at a 16:9 ratio */
+.video-embed {
+  aspect-ratio: 16 / 9;
+}
+
+.video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.faq details {
+  padding: var(--space-sm);
+  border: 1px solid var(--secondary);
+}
+
+.faq details+details {
+  margin-top: var(--space-sm);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+  transition: color 200ms ease-out;
+}
+
+.faq summary:hover,
+.faq summary:focus-visible {
+  color: var(--accent-plum);
+}
+
+
+/* Creating media query with breakpoints */
+/* breakpoint at 746px */
+@media (min-width: 746px) {
+  header {
+    flex-direction: row;
+  }
+}
+
+/* reduced motion guard */
+/*  !important ensures this guard overrides other animation and transition rules.  */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
