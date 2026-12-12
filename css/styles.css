@@ -31,11 +31,6 @@
   --space-lg: 2rem;
   --space-xl: 3rem;
 
-
-
-  /* --accent-gold: oklch(80.592% 0.12197 82.772); */
-  /* --background-pink: oklch(84% 0.073 338);
-    --background-aqua: oklch(84.1% 0.04557 205.198); */
 }
 
 
@@ -94,11 +89,6 @@ a:focus-visible {
   color: var(--accent-plum);
 }
 
-/*checked with WebAIM against background: 4.94:1*/
-/*a:hover {
-    color: var(--accent-plum);
-}*/
-
 :focus-visible {
   outline: 3px solid var(--accent-plum);
   outline-offset: 4px;
@@ -151,7 +141,6 @@ nav {
 
 main {
   width: 100%;
-  /* max-width: 75rem; */
   margin-inline: auto;
   padding: var(--space-lg);
 }
@@ -184,11 +173,10 @@ main>section+section {
 }
 
 .projects article {
-  gap: var(--space-md);
   padding: var(--space-sm);
   box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
   transition: transform 200ms ease-out,
-              box-shadow 200ms ease-out;
+    box-shadow 200ms ease-out;
 }
 
 .projects article:hover,
@@ -260,7 +248,7 @@ form button {
   max-width: 20rem;
   cursor: pointer;
   transition: background-color 200ms ease-out,
-              transform 200ms ease-out;
+    transform 200ms ease-out;
 }
 
 form button:hover,
@@ -332,8 +320,10 @@ form button:focus-visible {
 
 
 /* Creating media query with breakpoints */
-/* breakpoint at 746px */
-@media (min-width: 746px) {
+/* breakpoint at 770px */
+/* At 770px, the brand and navigation fit comfortably side by side.
+Below this width, the header stays stacked to avoid crowding. */
+@media (min-width: 770px) {
   header {
     flex-direction: row;
   }
