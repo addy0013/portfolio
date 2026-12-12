@@ -219,6 +219,7 @@ form>div>label {
 /* Based on peer feedback: give form fields consistent widths */
 form input[type="text"],
 form input[type="email"],
+form input[type="tel"],
 form select,
 form textarea {
   width: 100%;

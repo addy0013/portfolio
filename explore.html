@@ -19,9 +19,9 @@
   <!-- adding skip link  -->
   <a href="#main" class="skip-link">Skip to main content</a>
 
-  <header aria-label="Main navigation">
+  <header>
     <p>Designing for Impact</p>
-    <nav>
+    <nav aria-label="Main navigation">
       <!-- including visually hidden heading for navigation -->
       <h2 class="visually-hidden">Main navigation</h2>
       <a href="index.html">Home</a>
@@ -51,7 +51,7 @@
 
       <div class="video-embed">
         <!-- allow-scripts lets the YouTube player run JavaScript. -->
-        <!-- allow-same-origin allows the iframe content to be treated as being from the same origin -->
+      <!-- allow-same-origin preserves YouTube's own origin, it does not give YouTube the same origin as this website. -->
         <iframe src="https://www.youtube.com/embed/PWown1vnkpg" title="Fyx App Demo" width="560" height="315"
           loading="lazy" sandbox="allow-scripts allow-same-origin" allowfullscreen></iframe>
       </div>
