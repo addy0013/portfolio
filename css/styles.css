@@ -1,5 +1,8 @@
-/* selected font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:wght@100..900&display=swap');
+/* selected fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Raleway:wght@100..900&display=swap'); */
+/* @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double&family=Raleway:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap'); */
+
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 
 * {
@@ -15,11 +18,11 @@
   --neutral-dark: oklch(26.862% 0.00003 271.152);
   --neutral-light: oklch(98.013% 0.00354 220.952);
 
-  --headingfont: "Raleway", Arial, Helvetica, sans-serif;
+  --headingfont: "Space Grotesk", Arial, Helvetica, sans-serif;
   --bodyfont: "Inter", Arial, Helvetica, sans-serif;
 
   /* A10: Three font sizes */
-  --display-size: 2.5rem;
+  --display-size: 2.7rem;
   --heading-size: 1.5rem;
   --body-size: 1rem;
 
@@ -37,14 +40,17 @@
 /* fonts */
 h1 {
   font-size: var(--display-size);
+  font-family: "Bitcount Grid Double", sans-serif;
 }
 
 h2 {
   font-size: var(--heading-size);
+  font-family: var(--headingfont);
 }
 
 h3 {
   font-size: var(--body-size);
+  font-family: var(--headingfont);
 }
 
 /*checked with WebAIM: 14.3:1*/
@@ -67,9 +73,10 @@ h1,
 h2,
 h3 {
   line-height: 1.2;
-  font-family: var(--headingfont);
   color: var(--primary);
 }
+
+
 
 /* Using consistent spacing for headings and paragraphs */
 h1,
@@ -139,10 +146,58 @@ nav {
 
 }
 
+/* styling the hero */
+.hero {
+  padding-block: var(--space-xl);
+
+  h1 {
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    line-height: 1.1;
+  }
+
+}
+
+
+
+.hero-intro {
+  font-family: var(--headingfont);
+  font-size: var(--heading-size);
+  color: var(--primary);
+}
+
+.hero-tagline {
+  font-family: var(--headingfont);
+  font-size: var(--heading-size);
+  font-weight: 600;
+  color: var(--accent-plum);
+
+}
+
+.hero-link {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--primary);
+  color: var(--neutral-light);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms ease-out;
+}
+
+.hero-link:hover,
+.hero-link:focus-visible {
+  background-color: var(--secondary);
+  color: var(--neutral-light);
+}
+
 main {
   width: 100%;
+  max-width: 80rem;
   margin-inline: auto;
   padding: var(--space-lg);
+
+
 }
 
 /* A10: fixing proximity in sections */
