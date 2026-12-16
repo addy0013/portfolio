@@ -264,7 +264,8 @@ form input[type="text"],
 form input[type="email"],
 form input[type="tel"],
 form select,
-form textarea {
+form textarea, 
+form fieldset {
   width: 100%;
   padding: var(--space-sm);
   border: 1px solid var(--primary);
@@ -312,6 +313,20 @@ form button:focus-visible {
   transform: translateY(-2px);
 }
 
+/* formatting form fieldset */
+form fieldset {
+  min-width: 0;
+  margin: var(--space-sm) 0 0;
+}
+
+form legend {
+  padding-inline: var(--space-xs);
+  font-weight: 600;
+}
+
+form input[type="radio"] {
+  accent-color: var(--accent-plum);
+}
 
 /* hiding skip link */
 /* changing px to rem */
@@ -373,6 +388,20 @@ form button:focus-visible {
   color: var(--accent-plum);
 }
 
+/* putting hero content in 2 columns */
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 
 /* Creating media query with breakpoints */
 /* breakpoint at 770px */
@@ -381,6 +410,10 @@ Below this width, the header stays stacked to avoid crowding. */
 @media (min-width: 770px) {
   header {
     flex-direction: row;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
