@@ -264,7 +264,7 @@ form input[type="text"],
 form input[type="email"],
 form input[type="tel"],
 form select,
-form textarea, 
+form textarea,
 form fieldset {
   width: 100%;
   padding: var(--space-sm);
@@ -403,6 +403,16 @@ form input[type="radio"] {
 }
 
 
+/* styling the projects list */
+.projects.projects-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.projects-list article {
+  display: grid;
+  gap: var(--space-md);
+}
+
 /* Creating media query with breakpoints */
 /* breakpoint at 770px */
 /* At 770px, the brand and navigation fit comfortably side by side.
@@ -414,6 +424,11 @@ Below this width, the header stays stacked to avoid crowding. */
 
   .hero-content {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .projects-list article {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
   }
 }
 
